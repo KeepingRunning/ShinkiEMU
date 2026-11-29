@@ -11891,7 +11891,7 @@ dependencies = [
 [[package]]
 name = "shinki-emu-whitealbum2-Android"
 version = "0.1.0"
-source = "git+https://github.com/KeepingRunning/whitealbum2-Android?rev=6bf0a5ee0c5a36b9b4fecd6553673ae841417591#6bf0a5ee0c5a36b9b4fecd6553673ae841417591"
+source = "git+https://github.com/KeepingRunning/whitealbum2-Android?rev=681f427be72899229736ee522602fce820276d60#681f427be72899229736ee522602fce820276d60"
 dependencies = [
  "shinki-emu-build",
  "shinki-emu-ffmpeg",
