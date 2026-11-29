@@ -1,0 +1,10 @@
+[package]
+name = "shinki-emu-core-whitealbum2-Android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license = "MIT"
+publish = false
+
+[dependencies]
+shinki-emu-whitealbum2-Android = { workspace = true }

@@ -455,3 +455,30 @@ reason = "Bundled as a signed iOS Manager framework; standalone core packages ar
 [[cores.blocked]]
 target = "aarch64-unknown-linux-ohos"
 reason = "KrKr2 is built only as an Android core ZIP or a signed iOS Framework."
+
+[[cores]]
+id = "whitealbum2-Android"
+family_id = "leaf"
+display_name = "Leaf native (experimental)"
+family_name = "Leaf"
+license = "MIT"
+resources = []
+adapter_licenses = ["LICENSE", "NOTICE.md", "THIRD_PARTY_NOTICES.md", "MODIFICATIONS.md", "third_party/stb/README.md", "third_party/stb/stb_vorbis.c", "third_party/wa2_subtitles/LICENSE", "third_party/wa2_subtitles/FONT-NOTICE.txt", "tools/SDL-release-2.32.10/LICENSE.txt", "shinki/vendor/shinki-emu-abi/LICENSE-MIT", "shinki/vendor/shinki-emu-abi/LICENSE-APACHE"]
+supported_targets = ["x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-linux-android", "x86_64-linux-android"]
+
+[cores.attribution]
+adapter_branch = "shinki-leaf"
+release_sequence = 1
+upstream_identity = { repo = "https://github.com/dorakyuraduang/whitealbum2-Android", ref_kind = "branch", ref_name = "main", commit = "e5b9dcd22123fdb51a5c3db24d76f81afbb3ce68" }
+[[cores.blocked]]
+target = "aarch64-apple-ios"
+reason = "The standalone iOS trial app exists; the independently signed Manager framework has not been integrated."
+[[cores.blocked]]
+target = "aarch64-apple-ios-sim"
+reason = "The standalone iOS trial app exists; the independently signed Manager framework has not been integrated."
+[[cores.blocked]]
+target = "x86_64-apple-ios"
+reason = "The standalone iOS trial app exists; the independently signed Manager framework has not been integrated."
+[[cores.blocked]]
+target = "aarch64-unknown-linux-ohos"
+reason = "The standalone XComponent/OHAudio trial exists; the Manager HAP core has not been integrated."

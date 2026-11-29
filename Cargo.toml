@@ -130,6 +130,8 @@ shinki-emu-cmvs-rs = { git = "https://github.com/Project-Shinkirou/cmvs-rs", rev
 shinki-emu-krkr2 = { git = "https://github.com/Project-Shinkirou/krkr2", rev = "c7edf3e4e4211bfefc9aef6a44798952a1f16ca0", default-features = false }
 shinki-krkr2-android-host = { git = "https://github.com/Project-Shinkirou/krkr2", rev = "c7edf3e4e4211bfefc9aef6a44798952a1f16ca0" }
 
+shinki-emu-whitealbum2-Android = { git = "https://github.com/KeepingRunning/whitealbum2-Android", rev = "6bf0a5ee0c5a36b9b4fecd6553673ae841417591", default-features = false }
+
 [patch."https://github.com/Project-Shinkirou/ShinkiEMU"]
 shinki-emu-abi = { path = "Source/FamilyApi/shinki-emu-abi" }
 shinki-emu-build = { path = "Source/Tools/shinki-emu-build" }
