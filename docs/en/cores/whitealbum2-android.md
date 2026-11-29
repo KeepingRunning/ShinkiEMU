@@ -11,4 +11,11 @@ For the main game, select the directory directly containing its PAK archives. Le
 
 The macOS ARM64 trial reached dialogue from the main title screen. A 60-second replay of Special Contents scene 4000 advanced past the failing VX voice command and observed 12 dialogue messages and 10 voice starts. The full Special Contents title path still requested a missing `T0010.tga`. Full routes, save round trips, live filter switching and mobile device playback remain unverified.
 
+To reproduce the Special Contents input sequence with a desktop trial core, run these commands from the ShinkiEMU repository. Set `CORE` to the matching core package and `GAME` to your extracted game directory.
+
+```sh
+python3 Fixtures/Leaf/voice-replay.py > replay.json
+shinki-emu-headless run --core "$CORE" --game-dir "$GAME" --configuration Fixtures/Leaf/special-4000.json --script replay.json --frames 3600 --output leaf-replay
+```
+
 [Upstream engine](https://github.com/dorakyuraduang/whitealbum2-Android) · [Adapter source](https://github.com/KeepingRunning/whitealbum2-Android/tree/shinki-leaf/shinki)

@@ -11,4 +11,11 @@ description: 使用自己的游戏文件复现 Leaf 原生核心试玩。
 
 macOS ARM64 试玩已从本篇标题进入对白。Special Contents 场景 4000 的 60 秒回放越过了 VX 配音指令的旧报错点，记录到 12 条对白及 10 次语音启动。Special Contents 的完整标题流程仍会请求缺失的 `T0010.tga`。全剧情、存档往返、运行中切换滤镜和移动真机运行尚未验证。
 
+在 ShinkiEMU 仓库根目录运行以下命令，可使用桌面试玩核心复现上述输入。将 `CORE` 指向对应的核心包，`GAME` 指向解压后的游戏目录。
+
+```sh
+python3 Fixtures/Leaf/voice-replay.py > replay.json
+shinki-emu-headless run --core "$CORE" --game-dir "$GAME" --configuration Fixtures/Leaf/special-4000.json --script replay.json --frames 3600 --output leaf-replay
+```
+
 [上游引擎](https://github.com/dorakyuraduang/whitealbum2-Android) · [适配源码](https://github.com/KeepingRunning/whitealbum2-Android/tree/shinki-leaf/shinki)
