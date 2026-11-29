@@ -1,0 +1,54 @@
+name: Leaf contributor builds
+on:
+  push:
+    branches: [ci/leaf-native-pr]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: windows-2022, target: x86_64-pc-windows-msvc}
+          - {runner: ubuntu-24.04, target: aarch64-linux-android}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      CARGO_INCREMENTAL: 0
+      CMAKE_GENERATOR: Ninja
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with: {arch: x64}
+      - if: runner.os == 'Windows'
+        uses: ilammy/setup-nasm@v1
+        with: {version: '3.02'}
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ninja-build nasm yasm autoconf autoconf-archive automake libtool pkg-config patchelf
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;30.0.16248370"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
+          rustup target add aarch64-linux-android
+          cargo install cargo-ndk --version 4.1.2 --locked
+      - uses: actions/cache@v4
+        with:
+          path: .work/vcpkg-binary-cache
+          key: leaf-vcpkg-${{ matrix.target }}-${{ hashFiles('build/dependencies.toml', 'build/vcpkg/**') }}
+      - name: Build Windows release core
+        if: runner.os == 'Windows'
+        run: cargo build --locked --release -p shinki-emu-core-whitealbum2-Android
+      - name: Build Android release core
+        if: runner.os == 'Linux'
+        run: cargo ndk -t arm64-v8a -P 28 build --locked --release -p shinki-emu-core-whitealbum2-Android
+      - name: Install license reporting tool
+        run: cargo install cargo-about --version 0.9.3 --locked --features cli --bin cargo-about
+      - name: Verify official package
+        shell: pwsh
+        run: cargo xtask package --target $env:TARGET --core whitealbum2-Android --out .work/leaf-package
