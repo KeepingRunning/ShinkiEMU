@@ -37,7 +37,8 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> "$GITHUB_ENV"
           rustup target add aarch64-linux-android
           cargo install cargo-ndk --version 4.1.2 --locked
-      - uses: actions/cache@v4
+      - id: vcpkg-cache
+        uses: actions/cache/restore@v4
         with:
           path: .work/vcpkg-binary-cache
           key: leaf-vcpkg-${{ matrix.target }}-${{ hashFiles('build/dependencies.toml', 'build/vcpkg/**') }}
@@ -47,6 +48,12 @@ jobs:
       - name: Build Android release core
         if: runner.os == 'Linux'
         run: cargo ndk -t arm64-v8a -P 28 build --locked --release -p shinki-emu-core-whitealbum2-Android
+      - name: Save completed vcpkg dependencies
+        if: ${{ !cancelled() && steps.vcpkg-cache.outputs.cache-hit != 'true' && hashFiles('.work/vcpkg-binary-cache/**/*.zip') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .work/vcpkg-binary-cache
+          key: ${{ steps.vcpkg-cache.outputs.cache-primary-key }}
       - name: Install license reporting tool
         run: cargo install cargo-about --version 0.9.3 --locked --features cli --bin cargo-about
       - name: Verify official package
